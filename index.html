@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Musarat Khan — Portfolio</title>
+<meta name="description" content="Portfolio of Musarat Khan, undergraduate researcher in AI/ML and computer vision." />
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          paper: '#F5F4EF',
+          card: '#FBFAF6',
+          ink: '#1C2333',
+          inksoft: '#4A5568',
+          accent: '#3F6B52',
+          accentsoft: '#DCE8DE',
+          gold: '#B9863D',
+          line: '#DAD6C9'
+        },
+        fontFamily: {
+          serif: ['"Newsreader"', 'Georgia', 'serif'],
+          sans: ['"IBM Plex Sans"', 'system-ui', 'sans-serif'],
+          mono: ['"IBM Plex Mono"', 'monospace']
+        }
+      }
+    }
+  };
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="site-body font-sans antialiased">
+<canvas id="ambient-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
+<header class="topnav">
+  <div class="topnav-inner">
+    <a href="#intro" class="brand">
+      <span class="brand-mark">MK</span>
+      <span class="brand-name font-serif">Musarat Khan</span>
+    </a>
+
+    <button id="mobile-nav-toggle" class="mobile-nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="nav" id="site-nav" aria-label="Section navigation">
+      <!-- Introduction link removed as requested -->
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="resume.pdf" target="_blank" rel="noopener">Resume</a>
+
+      <button id="theme-toggle" class="theme-toggle font-mono" type="button" aria-label="Toggle dark mode">
+        <span class="theme-toggle-icon" aria-hidden="true">☾</span>
+        <span class="theme-toggle-label">Dark mode</span>
+      </button>
+
+      <a href="#contact" class="nav-cta">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="content">
+
+  <!-- ===== 1. Full-Width Hero Section ===== -->
+  <section id="intro" class="hero-fullwidth">
+    <div class="hero-container">
+      <div class="hero-grid">
+        <div class="hero-text">
+          <h1 class="font-serif hero-title">Musarat Khan Namira</h1>
+          <p class="hero-lede">
+            An undergraduate researcher designing AI/ML/DL systems and working across computer vision, plant disease classification, and self-supervised learning architectures.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">See the work</a>
+            <a href="resume.pdf" target="_blank" rel="noopener" class="btn btn-ghost">Download CV</a>
+            <a href="#contact" class="btn btn-ghost">Get in touch</a>
+          </div>
+        </div>
+
+        <div class="hero-portrait">
+          <div class="portrait-ring" aria-hidden="true"></div>
+          <div class="portrait-frame">
+            <img src="pic.jpeg" alt="Musarat Khan" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ===== 2. About Section: Detailed Paragraph ===== -->
+  <section id="about" class="section about-split" data-animate>
+    <div class="about-left">
+      <h2 class="font-serif">About Me</h2>
+      <p class="section-intro">
+      <p class="eyebrow-free font-mono">Final-year CSE, International Islamic University Chittagong</p>
+        Undergraduate Computer Science researcher &amp; developer focused on Computer Vision, Deep Learning, and real-world system optimization.
+        I am a final-year Computer Science and Engineering student at International Islamic University Chittagong (IIUC) with a passion for Artificial Intelligence, Machine Learning, and Computer Vision. My academic journey focuses on transforming mathematical foundations into practical, high-performance deep learning models.
+    </p>
+    </div>
+
+    <div class="about-right">
+      <!-- Top Block: Detailed Interests & Passion Narrative -->
+      <div class="about-block reveal" style="--d:0">
+        <h3 class="font-mono col-label">Interests &amp; Research Focus</h3>
+        <ul class="chip-list">
+          <li class="chip">Self-supervised Learning</li>
+          <li class="chip">Computer Vision</li>
+          <li class="chip">Deep Learning</li>
+          <li class="chip">Explainable AI (Grad-CAM)</li>
+          <li class="chip">Python &amp; PyTorch</li>
+          <li class="chip">Flutter / Android</li>
+        </ul>
+      </div>
+
+      <!-- Bottom Block: Skills -->
+      <div class="about-block reveal" style="--d:1">
+        <h3 class="font-mono col-label">Technical Skills</h3>
+        <ul class="chip-list">
+          <li class="chip">Python</li>
+          <li class="chip">PyTorch</li>
+          <li class="chip">TensorFlow / Keras</li>
+          <li class="chip">C++</li>
+          <li class="chip">Java</li>
+          <li class="chip">JavaScript</li>
+          <li class="chip">HTML / CSS</li>
+          <li class="chip">LaTeX</li>
+          <li class="chip">Git / GitHub</li>
+          <li class="chip">Emscripten</li>
+          <li class="chip">OpenCV</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ===== 3. Education Section (Designed like Experience Timeline) ===== -->
+  <section id="education" class="section education" data-animate>
+    <div class="section-head">
+      <h2 class="font-serif">Education</h2>
+      <p class="section-intro">Academic background, degrees, certifications, and institutional qualifications.</p>
+    </div>
+
+    <div class="timeline-list">
+      <!-- B.Sc. in CSE -->
+      <div class="timeline-item reveal" style="--d:0">
+        <span class="timeline-time font-mono">2022 – 2026</span>
+        <div class="timeline-content">
+          <h3 class="font-serif">B.Sc. in Computer Science &amp; Engineering</h3>
+          <p class="timeline-org">International Islamic University Chittagong (IIUC)</p>
+          <p class="edu-detail font-mono">Department: CSE | Status: 8th Semester (CGPA: 3.668)</p>
+        </div>
+      </div>
+
+      <!-- HSC -->
+      <div class="timeline-item reveal" style="--d:1">
+        <span class="timeline-time font-mono">2020</span>
+        <div class="timeline-content">
+          <h3 class="font-serif">Higher Secondary Certificate (HSC)</h3>
+          <p class="timeline-org">Kapashgola City Corporation Girls' High School and College</p>
+          <p class="edu-detail font-mono">Group: Science</p>
+        </div>
+      </div>
+
+      <!-- SSC -->
+      <div class="timeline-item reveal" style="--d:2">
+        <span class="timeline-time font-mono">2018</span>
+        <div class="timeline-content">
+          <h3 class="font-serif">Secondary School Certificate (SSC)</h3>
+          <p class="timeline-org">Aparna Charan City Corporation Girls' High School and College</p>
+          <p class="edu-detail font-mono">Group: Science</p>
+        </div>
+      </div>
+
+      <!-- JSC -->
+      <div class="timeline-item reveal" style="--d:3">
+        <span class="timeline-time font-mono">2015</span>
+        <div class="timeline-content">
+          <h3 class="font-serif">Junior School Certificate (JSC)</h3>
+          <p class="timeline-org">Aparna Charan City Corporation Girls' High School and College</p>
+          <p class="edu-detail font-mono">General Education</p>
+        </div>
+      </div>
+
+      <!-- PSC -->
+      <div class="timeline-item reveal" style="--d:4">
+        <span class="timeline-time font-mono">2012</span>
+        <div class="timeline-content">
+          <h3 class="font-serif">Primary School Certificate (PSC)</h3>
+          <p class="timeline-org">Aparna Charan City Corporation Girls' High School and College</p>
+          <p class="edu-detail font-mono">Primary Education</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+<!-- ===== 4. Merged Achievements & Awards ===== -->
+  <section id="achievements" class="section achievements" data-animate>
+    <div class="section-head">
+      <h2 class="font-serif">Awards &amp; Achievements</h2>
+      <p class="section-intro">Key milestones, recognitions, certifications, and competition participation.</p>
+    </div>
+
+    <div class="milestone-grid">
+      <div class="milestone-card reveal clickable-card" style="--d:0" onclick="openModal('datathon.jpeg', 'IIUC Datathon Participation')">
+        <div class="card-img-thumb"><img src="datathon.jpeg" alt="IIUC Datathon" /></div>
+        <h3 class="font-mono">IIUC Datathon Participant</h3>
+        <p>Participated in the IIUC Datathon, tackling real-world data analysis, machine learning model building, and problem-solving challenges.</p>
+      </div>
+
+      <div class="milestone-card reveal clickable-card" style="--d:1" onclick="openModal('DoE.jpeg', 'Duke of Edinburgh Award Certificate')">
+        <div class="card-img-thumb"><img src="DoE.jpeg" alt="Duke of Edinburgh Award" /></div>
+        <h3 class="font-mono">Duke of Edinburgh's Award</h3>
+        <p>Awarded Bronze status for demonstrated personal leadership, discipline, and community engagement.</p>
+      </div>
+
+      <div class="milestone-card reveal clickable-card" style="--d:2" onclick="openModal('edge.jpeg', 'EDGE Certification')">
+        <div class="card-img-thumb"><img src="edge.jpeg" alt="EDGE Certification" /></div>
+        <h3 class="font-mono">EDGE Certification — App Development</h3>
+        <p>Certified in professional Android application development, building cloud-integrated mobile prototypes.</p>
+      </div>
+
+      <div class="milestone-card reveal clickable-card" style="--d:3" onclick="openModal('techfest.jpeg', 'Tech Fest')">
+        <div class="card-img-thumb"><img src="techfest.jpeg" alt="Tech Fest" /></div>
+        <h3 class="font-mono">IIUC Tech Fest 2025</h3>
+        <p>Actively participated in the seminar on "The Role of Deep Learning in Biomedical Image Analysis" at IIUC Tech Fest 2025, organised by IEEE Computer Society IIUC SBC</p>
+      </div>
+
+      <div class="milestone-card reveal clickable-card" style="--d:4" onclick="openModal('rover.jpeg', 'ROVERX SEMINAR')">
+        <div class="card-img-thumb"><img src="rover.jpeg" alt="ROVERX SEMINAR" /></div>
+        <h3 class="font-mono">ROVERX SEMINAR</h3>
+        <p>Participated in the seminar on "RoverX" with Mars Rover Challenge experts from Team Project Altair (IUT), organised by IEEE IIUC Student Branch</p>
+      </div>
+
+      <div class="milestone-card reveal clickable-card" style="--d:5" onclick="openModal('ieee.jpeg', 'IEEE RAS Executive Badge')">
+        <div class="card-img-thumb"><img src="ieee.jpeg" alt="IEEE RAS Executive" /></div>
+        <h3 class="font-mono">Executive Member — IEEE RAS</h3>
+        <p>Served as Executive Member of IEEE Robotics &amp; Automation Society student branch at IIUC.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ===== 5. Experience Section ===== -->
+  <section id="experience" class="section experience" data-animate>
+    <div class="section-head">
+      <h2 class="font-serif">Experience</h2>
+      <p class="section-intro">Academic teaching assistantships, lab instruction, and independent software development.</p>
+    </div>
+
+    <div class="timeline-list">
+      <div class="timeline-item reveal" style="--d:0">
+        <span class="timeline-time font-mono">Feb 2026 – Present</span>
+        <div class="timeline-content">
+          <h3 class="font-serif">Teaching Assistant — Numerical Methods Lab</h3>
+          <p class="timeline-org">International Islamic University Chittagong (IIUC)</p>
+          <p>Assisting faculty in conducting lab sessions, mentoring students in C++/Python solver implementations, and evaluating lab assignments.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal" style="--d:1">
+        <span class="timeline-time font-mono">2025 – 2026</span>
+        <div class="timeline-content">
+          <h3 class="font-serif">Teaching Assistant — Algorithm &amp; AI Labs</h3>
+          <p class="timeline-org">IIUC CSE Department</p>
+          <p>Guided students through algorithmic problem-solving, deep learning code setups in Google Colab, and practical lab exercises.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal" style="--d:2">
+        <span class="timeline-time font-mono">Jan 2026 – Present</span>
+        <div class="timeline-content">
+          <h3 class="font-serif">WordPress &amp; Web Developer</h3>
+          <p class="timeline-org">Freelance / Contract</p>
+          <p>Building a full custom website for a London-based mosque and orphanage, featuring dynamic donation systems, prayer times, and event management pages.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal" style="--d:3">
+        <span class="timeline-time font-mono">Mar 2026 – Sep 2026</span>
+        <div class="timeline-content">
+          <h3 class="font-serif">Undergraduate Thesis Researcher</h3>
+          <p class="timeline-org">IIUC Computer Vision Lab</p>
+          <p>Conducted comparative evaluation on skin lesion classification and paddy leaf disease detection using PlantCLR self-supervised pretraining.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ===== 6. Projects Section ===== -->
+  <section id="projects" class="section projects">
+    <div class="section-head">
+      <h2 class="font-serif">Projects</h2>
+      <p class="section-intro">Research reproductions, applied machine learning, and independent software developments.</p>
+      
+      <div class="filter-bar font-mono">
+        <button class="filter-btn active" onclick="filterProjects('all', this)">All</button>
+        <button class="filter-btn" onclick="filterProjects('ml', this)">AI / ML</button>
+        <button class="filter-btn" onclick="filterProjects('web', this)">Web &amp; App</button>
+        <button class="filter-btn" onclick="filterProjects('systems', this)">Systems &amp; Tools</button>
+      </div>
+    </div>
+
+    <div class="project-grid">
+      <article class="project-card" data-category="ml">
+        <div class="project-img-container"><img src="food.jpg" alt="FoodClass Dataset Preview" /></div>
+        <div class="project-top">
+          <h3 class="font-serif">FoodClass Dataset &amp; Benchmark</h3>
+          <p class="project-desc">An 85,012-image dataset spanning 21 categories for food freshness and quality classification.</p>
+        </div>
+        <div class="project-tags font-mono"><span>Python</span><span>ResNet50</span><span>PyTorch</span><span>Kaggle</span></div>
+        <div class="project-links">
+          <a href="https://github.com/Musarat310/FoodClass" target="_blank" rel="noopener" class="link-arrow">GitHub</a>
+          <a href="https://www.kaggle.com/datasets/musaratkhan/foodclassnew" target="_blank" rel="noopener" class="link-arrow">Kaggle Dataset</a>
+        </div>
+      </article>
+
+      <article class="project-card" data-category="ml">
+        <div class="project-img-container"><img src="braintumor.jpg" alt="Brain Tumor Detection Preview" /></div>
+        <div class="project-top">
+          <h3 class="font-serif">Brain Tumor Classification</h3>
+          <p class="project-desc">Convolutional neural network architecture for MRI scan segmentation and tumor prediction.</p>
+        </div>
+        <div class="project-tags font-mono"><span>Python</span><span>CNN</span><span>Medical Imaging</span></div>
+        <div class="project-links">
+          <a href="https://github.com/Musarat310/Brain-Tumor-Detection" target="_blank" rel="noopener" class="link-arrow">GitHub</a>
+        </div>
+      </article>
+
+      <article class="project-card" data-category="systems">
+        <div class="project-img-container"><img src="bus.jpg" alt="Bus Ticket Booking Preview" /></div>
+        <div class="project-top">
+          <h3 class="font-serif">Bus Ticket Booking</h3>
+          <p class="project-desc">A shell based web application for booking bus tickets, featuring multi user authentication, seat selection, and payment processing.</p>
+        </div>
+        <div class="project-tags font-mono"><span>Shell</span><span>Script</span><span>Operating System</span></div>
+        <div class="project-links">
+          <a href="https://github.com/Musarat310/bus-ticket-booking" target="_blank" rel="noopener" class="link-arrow">GitHub</a>
+          <a href="#" class="link-arrow">Live demo</a>
+        </div>
+      </article>
+
+      <!-- 5. Phishing Link Detector -->
+      <article class="project-card" data-category="web">
+        <div class="project-img-container"><img src="phishing.jpg" alt="Phishing Link Detector Preview" /></div>
+        <div class="project-top">
+          <h3 class="font-serif">Phishing Link Detector</h3>
+          <p class="project-desc">A JavaScript tool that checks URLs against common phishing patterns, built to get hands-on with web development and basic security heuristics.</p>
+        </div>
+        <div class="project-tags font-mono"><span>JavaScript</span><span>Web development</span></div>
+        <div class="project-links">
+          <a href="https://github.com/Musarat310/Phishing-Link" target="_blank" rel="noopener" class="link-arrow">GitHub</a>
+          <a href="#" class="link-arrow">Live demo</a>
+        </div>
+      </article>
+
+
+      <article class="project-card" data-category="ml">
+        <div class="project-img-container"><img src="diabetes.webp" alt="Diabetes Risk Detection Preview" /></div>
+        <div class="project-top">
+          <h3 class="font-serif">Diabetes Risk Detection</h3>
+          <p class="project-desc">A machine learning classifier that predicts diabetes risk from patient health indicators, with a focus on comparing model choices and reading which features actually drive the prediction.</p>
+        </div>
+        <div class="project-tags font-mono"><span>Python</span><span>scikit-learn</span><span>Classification</span></div>
+        <div class="project-links">
+          <a href="#" class="link-arrow">GitHub</a>
+          <a href="#" class="link-arrow">Live demo</a>
+        </div>
+      </article>
+
+      <article class="project-card" data-category="web">
+        <div class="project-img-container"><img src="elearning.jpg" alt="E-Learning App Preview" /></div>
+        <div class="project-top">
+          <h3 class="font-serif">E-Learning Android Platform</h3>
+          <p class="project-desc">Java and Android mobile application for organizing online coursework and student delivery.</p>
+        </div>
+        <div class="project-tags font-mono"><span>Java</span><span>Android SDK</span><span>SQLite</span></div>
+        <div class="project-links">
+          <a href="https://github.com/Musarat310/E_learning_App" target="_blank" rel="noopener" class="link-arrow">GitHub</a>
+        </div>
+      </article>
+
+      <article class="project-card" data-category="systems">
+        <div class="project-img-container"><img src="numerical.jpg" alt="Numerical Methods Toolkit Preview" /></div>
+        <div class="project-top">
+          <h3 class="font-serif">Numerical Methods Toolkit</h3>
+          <p class="project-desc">A set of solvers for linear equations and core numerical methods, written to build intuition for the math underneath the machine learning models.</p>
+        </div>
+        <div class="project-tags font-mono"><span>Coding</span><span>Algorithms</span></div>
+        <div class="project-links">
+          <a href="https://github.com/Musarat310/Numerical-Methods" target="_blank" rel="noopener" class="link-arrow">GitHub</a>
+          <a href="#" class="link-arrow">Live demo</a>
+        </div>
+      </article>
+
+
+
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <!-- ===== 7. Contact Section ===== -->
+  <section id="contact" class="section contact">
+    <div class="section-head">
+      <h2 class="font-serif">Contact</h2>
+      <p class="section-intro">Open to research collaborations, higher study opportunities, and technical projects.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h3 class="font-serif">Get in touch</h3>
+        <ul class="info-list">
+          <li><span class="info-label font-mono">Email</span><a href="mailto:musaratkhan147@gmail.com">musaratkhan147@gmail.com</a></li>
+          <li><span class="info-label font-mono">Phone</span><a href="tel:+8801400596310">+8801400596310</a></li>
+          <li><span class="info-label font-mono">Location</span><span>Chattogram, Bangladesh</span></li>
+          <li><span class="info-label font-mono">ORCID</span><a href="https://orcid.org/0009-0007-0036-9907" target="_blank" rel="noopener">0009-0007-0036-9907</a></li>
+        </ul>
+
+        <div class="social-icon-row">
+          <a href="https://www.linkedin.com/in/musarat-khan-2b618b336/" target="_blank" rel="noopener" aria-label="LinkedIn Profile" class="social-btn">
+            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.25V10.9H6.46M7.86 6.7a1.62 1.62 0 1 0 0 3.24 1.62 1.62 0 0 0 0-3.24Z"/></svg>
+          </a>
+          <a href="https://github.com/Musarat310" target="_blank" rel="noopener" aria-label="GitHub Profile" class="social-btn">
+            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
+          </a>
+        </div>
+      </div>
+      <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+      <form id="contact-form" class="contact-card contact-form">
+        <h3 class="font-serif">Message form</h3>
+        <label class="field">
+          <span class="font-mono">Name</span>
+          <input type="text" name="user_name" required />
+        </label>
+        <label class="field">
+          <span class="font-mono">Email</span>
+          <input type="email" name="user_email" required />
+        </label>
+        <label class="field field-grow">
+          <span class="font-mono">Message</span>
+          <textarea name="message" required></textarea>
+        </label>
+        <button type="submit" id="submit-btn" class="btn btn-primary btn-form">Send message</button>
+        <p id="form-status" class="font-mono" style="margin-top: 0.5rem; font-size: 0.85rem;"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Image Modal Lightbox -->
+  <div id="image-modal" class="modal-backdrop" onclick="closeModal()">
+    <div class="modal-body" onclick="event.stopPropagation()">
+      <span class="modal-close" onclick="closeModal()">&times;</span>
+      <img id="modal-img" src="" alt="Proof Preview" />
+      <p id="modal-caption" class="font-mono text-center mt-2" style="font-size:0.85rem; color:var(--ink);"></p>
+    </div>
+  </div>
+
+  <footer class="footer font-mono">
+    <span>&copy; 2026 Musarat Khan</span>
+    <span>IIUC, Chattogram, BD</span>
+  </footer>
+
+</main>
+
+<script>
+  // Theme Toggle
+  (function () {
+    const root = document.documentElement;
+    const toggle = document.getElementById('theme-toggle');
+    const icon = toggle.querySelector('.theme-toggle-icon');
+    const label = toggle.querySelector('.theme-toggle-label');
+
+    function applyTheme(isDark) {
+      if (isDark) {
+        root.setAttribute('data-theme', 'dark');
+        icon.textContent = '☀';
+        label.textContent = 'Light mode';
+      } else {
+        root.removeAttribute('data-theme');
+        icon.textContent = '☾';
+        label.textContent = 'Dark mode';
+      }
+    }
+    let stored = localStorage.getItem('theme');
+    applyTheme(stored === 'dark');
+
+    toggle.addEventListener('click', () => {
+      const isDark = root.getAttribute('data-theme') === 'dark';
+      applyTheme(!isDark);
+      localStorage.setItem('theme', !isDark ? 'dark' : 'light');
+    });
+  })();
+
+  // Mobile Nav
+  (function () {
+    const toggle = document.getElementById('mobile-nav-toggle');
+    const nav = document.getElementById('site-nav');
+    toggle.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('nav-open');
+      toggle.setAttribute('aria-expanded', String(isOpen));
+      toggle.classList.toggle('is-active', isOpen);
+    });
+  })();
+
+  // Scroll Observer
+  const revealSections = document.querySelectorAll('[data-animate]');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealSections.forEach((el) => io.observe(el));
+  } else {
+    revealSections.forEach((el) => el.classList.add('in-view'));
+  }
+
+  // Image Modal Functions
+  function openModal(imgSrc, captionText) {
+    const modal = document.getElementById('image-modal');
+    document.getElementById('modal-img').src = imgSrc;
+    document.getElementById('modal-caption').textContent = captionText;
+    modal.classList.add('active');
+  }
+  function closeModal() {
+    document.getElementById('image-modal').classList.remove('active');
+  }
+
+  // Project Category Filter
+  function filterProjects(category, btnElement) {
+    document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+    btnElement.classList.add('active');
+
+    const cards = document.querySelectorAll('.project-card');
+    cards.forEach(card => {
+      const cardCat = card.getAttribute('data-category');
+      if (category === 'all' || cardCat === category) {
+        card.style.display = 'flex';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+</script>
+
+<script>
+document.querySelectorAll('.project-card, .milestone-card').forEach((card) => {
+  card.addEventListener('mousemove', (e) => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left - rect.width / 2;
+    const y = e.clientY - rect.top - rect.height / 2;
+
+    const tiltX = (y / rect.height) * -12; // vertical angle
+    const tiltY = (x / rect.width) * 12;  // horizontal angle
+
+    card.style.transform = `perspective(1000px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) translateY(-4px)`;
+    card.style.transition = 'transform 0.1s ease-out';
+  });
+
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+    card.style.transition = 'transform 0.4s ease';
+  });
+});
+</script>
+
+<script>
+    // Typing Effect for Hero Headline
+(function () {
+  const roles = [
+    "AI/ML & Computer Vision Researcher",
+    "Self-Supervised Learning Enthusiast",
+    "Deep Learning Systems Developer"
+  ];
+  let roleIndex = 0;
+  let charIndex = 0;
+  let isDeleting = false;
+  const targetEl = document.querySelector('.hero-lede');
+
+  if (!targetEl) return;
+
+  function typeEffect() {
+    const currentRole = roles[roleIndex];
+    
+    if (isDeleting) {
+      charIndex--;
+    } else {
+      charIndex++;
+    }
+
+    targetEl.textContent = currentRole.substring(0, charIndex);
+
+    let speed = isDeleting ? 40 : 80;
+
+    if (!isDeleting && charIndex === currentRole.length) {
+      speed = 2000; // Pause at full word
+      isDeleting = true;
+    } else if (isDeleting && charIndex === 0) {
+      isDeleting = false;
+      roleIndex = (roleIndex + 1) % roles.length;
+      speed = 500;
+    }
+
+    setTimeout(typeEffect, speed);
+  }
+
+  typeEffect();
+})();
+</script>
+
+<script>
+    // ===== Minimal Interactive Ambient Light Canvas =====
+(function () {
+  const canvas = document.getElementById('ambient-canvas');
+  if (!canvas) return;
+
+  const ctx = canvas.getContext('2d');
+  let width, height;
+
+  // Smooth mouse coordinates with interpolation
+  let mouse = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+  let current = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+
+  window.addEventListener('mousemove', (e) => {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+  });
+
+  function resize() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, width, height);
+
+    // Smooth physics (easing into cursor position)
+    current.x += (mouse.x - current.x) * 0.05;
+    current.y += (mouse.y - current.y) * 0.05;
+
+    // Detect theme mode for matching dynamic colors
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const primaryGlow = isDark ? 'rgba(116, 179, 147, 0.12)' : 'rgba(63, 107, 82, 0.08)';
+    const outerGlow = isDark ? 'rgba(20, 28, 24, 0)' : 'rgba(255, 255, 255, 0)';
+
+    // Dynamic Radial Gradient Spotlight
+    const radius = Math.max(width, height) * 0.45;
+    const gradient = ctx.createRadialGradient(
+      current.x,
+      current.y,
+      0,
+      current.x,
+      current.y,
+      radius
+    );
+
+    gradient.addColorStop(0, primaryGlow);
+    gradient.addColorStop(0.5, isDark ? 'rgba(116, 179, 147, 0.03)' : 'rgba(63, 107, 82, 0.02)');
+    gradient.addColorStop(1, outerGlow);
+
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, width, height);
+
+    requestAnimationFrame(animate);
+  }
+
+  window.addEventListener('resize', resize);
+  resize();
+  animate();
+})();
+</script>
+
+<!-- EmailJS SDK -->
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+
+<script type="text/javascript">
+  (function () {
+    emailjs.init("W_CpLmIhLxp2_IQD7");
+
+    const contactForm = document.getElementById('contact-form');
+    const submitBtn = document.getElementById('submit-btn');
+    const formStatus = document.getElementById('form-status');
+
+    if (contactForm) {
+      contactForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        submitBtn.textContent = 'Sending...';
+        submitBtn.disabled = true;
+
+        emailjs.sendForm('service_cih8loh', 'template_zqx3bhq', this)
+          .then(function () {
+            submitBtn.textContent = 'Send message';
+            submitBtn.disabled = false;
+            formStatus.style.color = '#3F6B52';
+            formStatus.textContent = 'Message sent successfully!';
+            contactForm.reset();
+          }, function (error) {
+            submitBtn.textContent = 'Send message';
+            submitBtn.disabled = false;
+            formStatus.style.color = '#e53e3e';
+            formStatus.textContent = 'Failed to send message. Please try again.';
+            console.error('EmailJS Error Details:', error);
+          });
+      });
+    }
+  })();
+</script>
+</body>
+</html>
